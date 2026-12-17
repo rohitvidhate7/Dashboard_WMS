@@ -9,10 +9,11 @@ const LiveDataContext = createContext(null);
 
 export function LiveDataProvider({ children }) {
   const { user } = useAuth();
-  const [socketStatus, setSocketStatus] = useState('CONNECTING'); // CONNECTING | CONNECTED | DISCONNECTED
+  const [socketStatus, setSocketStatus] = useState('CONNECTING');
   const [latestData, setLatestData] = useState(null);
   const [liveWater, setLiveWater] = useState(null);
   const [recentAlerts, setRecentAlerts] = useState([]);
+  const [pendingLoginRequests, setPendingLoginRequests] = useState([]);
   const [fetchError, setFetchError] = useState(null);
   const [loading, setLoading] = useState(true);
   const socketRef = useRef(null);
@@ -20,14 +21,23 @@ export function LiveDataProvider({ children }) {
   const refreshAll = useCallback(async () => {
     if (!user) return;
     try {
-      const [latestRes, waterRes, alertsRes] = await Promise.all([
+      const requests = [
         api.get('/telemetry/latest'),
         api.get('/water/live'),
         api.get('/alerts?status=ACTIVE')
-      ]);
-      setLatestData(latestRes.data);
-      setLiveWater(waterRes.data);
-      setRecentAlerts(alertsRes.data.alerts || []);
+      ];
+      if (user.role === 'admin') {
+        requests.push(api.get('/login-requests?status=PENDING'));
+      }
+      const results = await Promise.all(requests);
+      setLatestData(results[0].data);
+      setLiveWater(results[1].data);
+      setRecentAlerts(results[2].data.alerts || []);
+      if (user.role === 'admin' && results[3]) {
+        setPendingLoginRequests(results[3].data.requests || []);
+      } else {
+        setPendingLoginRequests([]);
+      }
       setFetchError(null);
     } catch (err) {
       setFetchError(err?.response?.data?.message || 'Unable to reach backend telemetry endpoint.');
@@ -41,6 +51,7 @@ export function LiveDataProvider({ children }) {
       setLatestData(null);
       setLiveWater(null);
       setRecentAlerts([]);
+      setPendingLoginRequests([]);
       setSocketStatus('DISCONNECTED');
       setLoading(false);
       return;
@@ -86,6 +97,23 @@ export function LiveDataProvider({ children }) {
       refreshAll();
     });
 
+    socket.on('auth:login-request', (reqItem) => {
+      if (user.role === 'admin') {
+        setPendingLoginRequests((prev) => [reqItem, ...prev.filter((r) => r._id !== reqItem._id)]);
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification('AquaMonitor Login Approval Needed', {
+            body: `${reqItem.name} (${reqItem.email}) is requesting dashboard access.`
+          });
+        }
+      }
+    });
+
+    socket.on('auth:login-request-updated', () => {
+      if (user.role === 'admin') {
+        refreshAll();
+      }
+    });
+
     const interval = setInterval(refreshAll, 15000);
 
     return () => {
@@ -102,6 +130,7 @@ export function LiveDataProvider({ children }) {
         latestData,
         liveWater,
         recentAlerts,
+        pendingLoginRequests,
         fetchError,
         loading,
         refreshAll,

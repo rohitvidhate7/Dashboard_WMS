@@ -19,12 +19,24 @@ const userSchema = new mongoose.Schema(
       default: ROLES.VIEWER,
       required: true
     },
+    approvalStatus: {
+      type: String,
+      enum: ['APPROVED', 'PENDING', 'REJECTED'],
+      default: 'APPROVED',
+      required: true
+    },
+    requestedRole: {
+      type: String,
+      enum: [ROLES.OPERATOR, ROLES.VIEWER],
+      default: ROLES.VIEWER
+    },
+    requestReason: { type: String, default: '', trim: true, maxlength: 300 },
     isActive: { type: Boolean, default: true },
     lastLoginAt: { type: Date, default: null }
   },
   { timestamps: true }
 );
 
-userSchema.index({ role: 1, isActive: 1 });
+userSchema.index({ role: 1, isActive: 1, approvalStatus: 1 });
 
 export const User = mongoose.model('User', userSchema);

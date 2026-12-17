@@ -74,7 +74,58 @@ test.before(async () => {
     method: 'POST',
     body: { email: 'viewer@test.local', password: 'TestPass123!' }
   });
-  viewerToken = loginViewer.data.token;
+  assert.equal(loginViewer.status, 202);
+  assert.equal(loginViewer.data.status, 'PENDING_APPROVAL');
+
+  await reqJson(`/api/login-requests/${loginViewer.data.requestId}/approve`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: { role: ROLES.VIEWER }
+  });
+  const viewerClaim = await reqJson(
+    `/api/auth/login-status/${loginViewer.data.requestId}?pollToken=${loginViewer.data.pollToken}`
+  );
+  assert.equal(viewerClaim.status, 200);
+  assert.equal(viewerClaim.data.status, 'APPROVED');
+  viewerToken = viewerClaim.data.token;
+});
+
+test('New user access request sends details to Admin who can approve or reject', async () => {
+  const reg = await reqJson('/api/auth/register-request', {
+    method: 'POST',
+    body: {
+      name: 'Shift Operator',
+      email: 'shift.op@test.local',
+      password: 'OperatorPass123!',
+      requestedRole: 'operator',
+      reason: 'Evening shift water distribution'
+    }
+  });
+  assert.equal(reg.status, 202);
+  assert.equal(reg.data.status, 'PENDING_APPROVAL');
+
+  const pendingList = await reqJson('/api/login-requests?status=PENDING', {
+    headers: { Authorization: `Bearer ${adminToken}` }
+  });
+  assert.equal(pendingList.status, 200);
+  const found = pendingList.data.requests.find((r) => r._id === reg.data.requestId);
+  assert.ok(found);
+  assert.equal(found.email, 'shift.op@test.local');
+
+  const rejectRes = await reqJson(`/api/login-requests/${reg.data.requestId}/reject`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: { rejectionReason: 'Not authorized for evening shift' }
+  });
+  assert.equal(rejectRes.status, 200);
+  assert.equal(rejectRes.data.request.status, 'REJECTED');
+
+  const pollRejected = await reqJson(
+    `/api/auth/login-status/${reg.data.requestId}?pollToken=${reg.data.pollToken}`
+  );
+  assert.equal(pollRejected.status, 200);
+  assert.equal(pollRejected.data.status, 'REJECTED');
+  assert.match(pollRejected.data.rejectionReason, /Not authorized/);
 });
 
 test.after(async () => {

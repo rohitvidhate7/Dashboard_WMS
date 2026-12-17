@@ -13,17 +13,40 @@ import controlRoutes from './routes/controlRoutes.js';
 import managementRoutes from './routes/managementRoutes.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
+export function getAllowedOrigins(clientOriginStr) {
+  return (clientOriginStr || 'http://localhost:5173')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
 export function createApp() {
   const env = getEnv();
   const app = express();
+  const allowedOrigins = getAllowedOrigins(env.clientOrigin);
 
-  app.use(helmet());
-  app.use(
-    cors({
-      origin: env.clientOrigin.split(',').map((s) => s.trim()),
-      credentials: true
-    })
-  );
+  const corsOptions = {
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-device-id', 'x-device-key', 'x-poll-token']
+  };
+
+  app.use((req, res, next) => {
+    if (req.headers['access-control-request-private-network'] === 'true') {
+      res.setHeader('Access-Control-Allow-Private-Network', 'true');
+    }
+    next();
+  });
+
+  app.use(helmet({ crossOriginResourcePolicy: false }));
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
   app.use(express.json({ limit: '1mb' }));
   if (env.nodeEnv !== 'test') {
     app.use(morgan('dev'));

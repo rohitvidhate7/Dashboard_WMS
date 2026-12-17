@@ -10,6 +10,7 @@ import { Schedule } from '../models/Schedule.js';
 import { Alert } from '../models/Alert.js';
 import { Maintenance } from '../models/Maintenance.js';
 import { User } from '../models/User.js';
+import { LoginRequest } from '../models/LoginRequest.js';
 import { ActivityLog } from '../models/ActivityLog.js';
 import { Setting } from '../models/Setting.js';
 import { Reading } from '../models/Reading.js';
@@ -424,6 +425,109 @@ router.patch(
     });
 
     return res.json({ user });
+  })
+);
+
+// Admin Login & Access Request Approvals
+router.get(
+  '/login-requests',
+  requireAuth,
+  requireRole(ROLES.ADMIN),
+  asyncHandler(async (req, res) => {
+    const query = {};
+    if (req.query.status) query.status = req.query.status.toString();
+    const requests = await LoginRequest.find(query)
+      .populate('reviewedBy', 'name email')
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .lean();
+    return res.json({ requests });
+  })
+);
+
+router.post(
+  '/login-requests/:id/approve',
+  requireAuth,
+  requireRole(ROLES.ADMIN),
+  asyncHandler(async (req, res) => {
+    const loginReq = await LoginRequest.findById(req.params.id);
+    if (!loginReq) return res.status(404).json({ message: 'Login request not found.' });
+    if (loginReq.status !== 'PENDING') {
+      return res.status(400).json({ message: `Request is already ${loginReq.status}.` });
+    }
+
+    const assignedRole = [ROLES.OPERATOR, ROLES.VIEWER, ROLES.ADMIN].includes(req.body?.role)
+      ? req.body.role
+      : loginReq.requestedRole;
+
+    const user = await User.findById(loginReq.userId);
+    if (!user) return res.status(404).json({ message: 'Associated user not found.' });
+
+    user.approvalStatus = 'APPROVED';
+    user.isActive = true;
+    user.role = assignedRole;
+    await user.save();
+
+    loginReq.status = 'APPROVED';
+    loginReq.assignedRole = assignedRole;
+    loginReq.reviewedBy = req.user._id;
+    loginReq.reviewedAt = new Date();
+    await loginReq.save();
+
+    emitRealtimeEvent('auth:login-request-updated', loginReq);
+
+    await recordActivity({
+      user: req.user,
+      action: 'LOGIN_REQUEST_APPROVED',
+      resourceType: 'LoginRequest',
+      resourceId: loginReq._id.toString(),
+      details: { email: loginReq.email, assignedRole, requestType: loginReq.requestType },
+      ipAddress: req.ip
+    });
+
+    return res.json({ request: loginReq });
+  })
+);
+
+router.post(
+  '/login-requests/:id/reject',
+  requireAuth,
+  requireRole(ROLES.ADMIN),
+  asyncHandler(async (req, res) => {
+    const loginReq = await LoginRequest.findById(req.params.id);
+    if (!loginReq) return res.status(404).json({ message: 'Login request not found.' });
+    if (loginReq.status !== 'PENDING') {
+      return res.status(400).json({ message: `Request is already ${loginReq.status}.` });
+    }
+
+    const rejectionReason = (req.body?.rejectionReason || 'Rejected by Administrator.').toString().trim();
+    const blockAccount = Boolean(req.body?.blockAccount) || loginReq.requestType === 'NEW_ACCOUNT';
+
+    if (blockAccount) {
+      await User.updateOne(
+        { _id: loginReq.userId },
+        { $set: { approvalStatus: 'REJECTED', isActive: false } }
+      );
+    }
+
+    loginReq.status = 'REJECTED';
+    loginReq.rejectionReason = rejectionReason;
+    loginReq.reviewedBy = req.user._id;
+    loginReq.reviewedAt = new Date();
+    await loginReq.save();
+
+    emitRealtimeEvent('auth:login-request-updated', loginReq);
+
+    await recordActivity({
+      user: req.user,
+      action: 'LOGIN_REQUEST_REJECTED',
+      resourceType: 'LoginRequest',
+      resourceId: loginReq._id.toString(),
+      details: { email: loginReq.email, rejectionReason, blockAccount },
+      ipAddress: req.ip
+    });
+
+    return res.json({ request: loginReq });
   })
 );
 

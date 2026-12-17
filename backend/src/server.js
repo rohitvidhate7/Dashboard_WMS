@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import { Server as SocketIoServer } from 'socket.io';
 import { validateLiveEnv } from './config/env.js';
 import { connectDatabase } from './config/db.js';
-import { createApp } from './app.js';
+import { createApp, getAllowedOrigins } from './app.js';
 import { ensureSystemEntities } from './services/bootstrapService.js';
 import { setSocketIo } from './services/socketService.js';
 import { startBackgroundMonitors } from './services/monitorService.js';
@@ -16,10 +16,17 @@ async function startServer() {
   const app = createApp();
   const httpServer = http.createServer(app);
 
+  const allowedOrigins = getAllowedOrigins(env.clientOrigin);
   const io = new SocketIoServer(httpServer, {
     cors: {
-      origin: env.clientOrigin.split(',').map((s) => s.trim()),
+      origin: allowedOrigins,
       credentials: true
+    }
+  });
+
+  io.engine.on('headers', (headers, req) => {
+    if (req.headers['access-control-request-private-network'] === 'true') {
+      headers['Access-Control-Allow-Private-Network'] = 'true';
     }
   });
 

@@ -213,6 +213,12 @@ export async function ensureSystemEntities() {
       category: 'ALERTS',
       value: [],
       description: 'Recipient email addresses for critical and high severity alerts.'
+    },
+    {
+      key: 'security.requireAdminLoginApproval',
+      category: 'SYSTEM',
+      value: true,
+      description: 'Require Admin approval when non-admin users attempt to sign in.'
     }
   ];
 

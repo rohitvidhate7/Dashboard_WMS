@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import { AlertTriangle, WifiOff } from 'lucide-react';
+import { Link, Outlet } from 'react-router-dom';
+import { AlertTriangle, UserCheck, WifiOff } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
+import { useAuth } from '../../context/AuthContext';
 import { useLiveData } from '../../context/LiveDataContext';
 
 export function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { latestData, socketStatus, fetchError } = useLiveData();
+  const { user } = useAuth();
+  const { latestData, socketStatus, fetchError, pendingLoginRequests } = useLiveData();
 
   const hardwareOnline = latestData?.connectivity?.online === true;
 
@@ -33,6 +35,24 @@ export function DashboardLayout() {
           <div className="bg-[#F59E0B]/15 border-b border-[#F59E0B]/40 px-4 py-1.5 flex items-center gap-2 text-xs text-[#FCD34D]">
             <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0" />
             <span>Socket.IO disconnected – real-time push updates are currently unavailable.</span>
+          </div>
+        )}
+
+        {user?.role === 'admin' && pendingLoginRequests.length > 0 && (
+          <div className="bg-[#F59E0B]/15 border-b border-[#F59E0B]/40 px-4 py-2 flex items-center justify-between gap-2 text-xs text-[#FCD34D]">
+            <div className="flex items-center gap-2">
+              <UserCheck className="w-4 h-4 text-[#F59E0B] shrink-0" />
+              <span>
+                <strong>{pendingLoginRequests[0].name}</strong> ({pendingLoginRequests[0].email}) is waiting for login/access approval
+                {pendingLoginRequests.length > 1 ? ` (+${pendingLoginRequests.length - 1} more)` : ''}.
+              </span>
+            </div>
+            <Link
+              to="/users"
+              className="px-3 py-1 rounded bg-[#F59E0B] text-[#0B1220] font-bold hover:bg-amber-400 shrink-0"
+            >
+              Review &amp; Approve/Reject
+            </Link>
           </div>
         )}
 

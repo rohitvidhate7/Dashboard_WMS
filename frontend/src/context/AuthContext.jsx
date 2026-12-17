@@ -32,11 +32,25 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('aquamonitor:unauthorized', onUnauthorized);
   }, []);
 
+  function completeApprovedLogin(token, userObj) {
+    localStorage.setItem('aquamonitor_token', token);
+    setUser(userObj);
+    return userObj;
+  }
+
   async function login(email, password) {
-    const { data } = await api.post('/auth/login', { email, password });
-    localStorage.setItem('aquamonitor_token', data.token);
-    setUser(data.user);
-    return data.user;
+    const res = await api.post('/auth/login', { email, password });
+    const data = res.data;
+    if (res.status === 202 || data.status === 'PENDING_APPROVAL') {
+      return { pending: true, ...data };
+    }
+    completeApprovedLogin(data.token, data.user);
+    return { pending: false, user: data.user };
+  }
+
+  async function registerRequest(payload) {
+    const res = await api.post('/auth/register-request', payload);
+    return { pending: true, ...res.data };
   }
 
   function logout() {
@@ -45,7 +59,17 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser: loadUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        login,
+        registerRequest,
+        completeApprovedLogin,
+        logout,
+        refreshUser: loadUser
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

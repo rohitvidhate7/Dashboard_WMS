@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, Clock, Cpu, LogOut, Menu, RefreshCw, Wifi, WifiOff } from 'lucide-react';
+import { Bell, Clock, Cpu, LogOut, Menu, RefreshCw, UserCheck, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useLiveData } from '../../context/LiveDataContext';
 import { IST_TIMEZONE } from '../../utils/formatters';
@@ -20,7 +20,7 @@ function formatHeaderIst(date) {
 
 export function Topbar({ onMenuClick }) {
   const { user, logout } = useAuth();
-  const { socketStatus, latestData, recentAlerts, refreshAll } = useLiveData();
+  const { socketStatus, latestData, recentAlerts, pendingLoginRequests, refreshAll } = useLiveData();
   const [istClock, setIstClock] = useState(() => formatHeaderIst(new Date()));
 
   useEffect(() => {
@@ -87,6 +87,17 @@ export function Topbar({ onMenuClick }) {
         >
           <RefreshCw className="w-4 h-4" />
         </button>
+
+        {user?.role === 'admin' && pendingLoginRequests.length > 0 && (
+          <Link
+            to="/users"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F59E0B]/20 border border-[#F59E0B]/50 text-[#FCD34D] text-xs font-semibold hover:bg-[#F59E0B]/30 animate-pulse"
+            title="Pending Login Approvals"
+          >
+            <UserCheck className="w-3.5 h-3.5" />
+            <span>{pendingLoginRequests.length} Approval(s)</span>
+          </Link>
+        )}
 
         <Link
           to="/alerts"
