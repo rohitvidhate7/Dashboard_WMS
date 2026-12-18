@@ -4,7 +4,6 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  Droplets,
   Lock,
   Mail,
   ShieldCheck,
@@ -152,8 +151,8 @@ export function LoginPage() {
       <div className="bg-aurora-pulse absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/20 blur-[140px] pointer-events-none" />
       <div className="w-full max-w-md glass-card rounded-2xl p-5 sm:p-8 shadow-2xl relative z-10">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#06B6D4] to-[#2563EB] flex items-center justify-center text-white shadow-[0_0_18px_rgba(6,182,212,0.4)]">
-            <Droplets className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shadow-[0_0_18px_rgba(6,182,212,0.45)] ring-2 ring-[#06B6D4]/50 shrink-0">
+            <img src="/logo.jpg" alt="AquaMonitor Logo" className="w-full h-full object-contain rounded-full" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-[#E2E8F0]">AquaMonitor</h1>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Droplets, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { NAV_GROUPS } from './navigation';
 import { useAuth } from '../../context/AuthContext';
 
@@ -25,8 +25,8 @@ export function Sidebar({ open, onClose }) {
       >
         <div className="h-16 px-4 flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#06B6D4] to-[#2563EB] flex items-center justify-center text-white shadow-[0_0_20px_rgba(6,182,212,0.45)] ring-1 ring-white/25">
-              <Droplets className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shadow-[0_0_16px_rgba(6,182,212,0.4)] ring-1 ring-[#06B6D4]/50 shrink-0">
+              <img src="/logo.jpg" alt="AquaMonitor Logo" className="w-full h-full object-contain rounded-full" />
             </div>
             <div>
               <h1 className="text-sm font-bold tracking-wide text-[#E2E8F0]">AquaMonitor</h1>
