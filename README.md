@@ -17,9 +17,8 @@ Copy `backend/.env.example` to `backend/.env` and set:
 - `MONGODB_URI` (your MongoDB Atlas connection string)
 - `JWT_SECRET` (long random string)
 - `DEVICE_API_KEY_HASH_SECRET` (long random string)
-- `SEED_ADMIN_EMAIL` & `SEED_ADMIN_PASSWORD`
 
-Then install, seed, and start:
+Then install, initialize hardware entities, and start:
 ```powershell
 cd backend
 npm install

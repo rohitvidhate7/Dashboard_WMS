@@ -273,7 +273,7 @@ export function LoginPage() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="admin@aquamonitor.local"
+                      placeholder="you@example.com"
                       className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-[#0B1220] border border-[#22344A] text-sm text-[#E2E8F0] focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
