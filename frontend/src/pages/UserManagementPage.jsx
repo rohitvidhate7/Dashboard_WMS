@@ -134,7 +134,7 @@ export function UserManagementPage() {
                   </p>
                   {reqItem.reason && <p className="text-slate-300">Note: {reqItem.reason}</p>}
                   {reqItem.userAgent && (
-                    <p className="text-[10px] text-slate-500 truncate max-w-2xl">Device: {reqItem.userAgent}</p>
+                    <p className="text-[10px] text-slate-500 truncate max-w-full sm:max-w-2xl">Device: {reqItem.userAgent}</p>
                   )}
                 </div>
 
@@ -157,7 +157,7 @@ export function UserManagementPage() {
                     placeholder="Reject reason (optional)"
                     value={rejectReasons[reqItem._id] || ''}
                     onChange={(e) => setRejectReasons({ ...rejectReasons, [reqItem._id]: e.target.value })}
-                    className="px-2.5 py-2 rounded-lg bg-[#172536] border border-[#22344A] w-40"
+                    className="px-2.5 py-2 rounded-lg bg-[#172536] border border-[#22344A] w-full sm:w-40"
                   />
                   <button
                     onClick={() => rejectRequest(reqItem)}
@@ -232,7 +232,7 @@ export function UserManagementPage() {
         <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
           <UserCheck className="w-4 h-4 text-[#06B6D4]" /> Registered Accounts
         </h3>
-        <table className="w-full text-xs text-left">
+        <table className="w-full min-w-[680px] text-xs text-left">
           <thead className="text-slate-400 border-b border-[#22344A]">
             <tr>
               <th className="py-2 pr-3">Name</th>
@@ -290,7 +290,7 @@ export function UserManagementPage() {
       {historyList.length > 0 && (
         <div className="bg-[#172536] border border-[#22344A] rounded-xl p-4 overflow-x-auto">
           <h3 className="text-sm font-semibold mb-3">Recent Login Approval Decisions</h3>
-          <table className="w-full text-xs text-left">
+          <table className="w-full min-w-[680px] text-xs text-left">
             <thead className="text-slate-400 border-b border-[#22344A]">
               <tr>
                 <th className="py-2 pr-3">Time (IST)</th>

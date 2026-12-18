@@ -71,7 +71,7 @@ export function DeviceHealthPage() {
               <StatusBadge state={d.connectivity?.status || 'OFFLINE'} pulse={d.connectivity?.online} />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-[#0B1220]/70 border border-[#22344A]">
                 <p className="text-slate-400">Last Heartbeat (IST)</p>
                 <p className="font-mono mt-1">

@@ -148,7 +148,7 @@ export function PumpControlPage() {
           <EmptyDataState title="NO PUMP LOGS AVAILABLE" description="No pump state changes or acknowledgements recorded yet." />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[640px] text-xs text-left">
               <thead className="text-slate-400 border-b border-[#22344A]">
                 <tr>
                   <th className="py-2 pr-3">Time (IST)</th>

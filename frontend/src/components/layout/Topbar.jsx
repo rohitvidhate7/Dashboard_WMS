@@ -32,8 +32,8 @@ export function Topbar({ onMenuClick }) {
   const activeAlertCount = latestData?.activeAlertsCount ?? recentAlerts.length;
 
   return (
-    <header className="sticky top-0 z-20 h-16 bg-[#0B1220]/75 backdrop-blur-xl border-b border-white/10 px-4 lg:px-6 flex items-center justify-between gap-3 shrink-0">
-      <div className="flex items-center gap-2.5 flex-wrap">
+    <header className="sticky top-0 z-20 min-h-16 py-2 bg-[#0B1220]/75 backdrop-blur-xl border-b border-white/10 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
         <button
           onClick={onMenuClick}
           className="lg:hidden p-2 rounded-xl glass-pill text-slate-300 hover:text-white"
@@ -43,9 +43,10 @@ export function Topbar({ onMenuClick }) {
         </button>
 
         {/* Live Hardware Mode Pill */}
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border border-[#22C55E]/35 bg-[#22C55E]/10 backdrop-blur-md text-[#4ADE80] shadow-[0_0_16px_rgba(34,197,94,0.12)]">
+        <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border border-[#22C55E]/35 bg-[#22C55E]/10 backdrop-blur-md text-[#4ADE80] shadow-[0_0_16px_rgba(34,197,94,0.12)]">
           <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-          LIVE HARDWARE MODE
+          <span className="hidden sm:inline">LIVE HARDWARE MODE</span>
+          <span className="sm:hidden">LIVE</span>
         </span>
 
         {/* Actual Hardware Connectivity Pill */}

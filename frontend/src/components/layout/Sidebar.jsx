@@ -19,7 +19,7 @@ export function Sidebar({ open, onClose }) {
         />
       )}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 w-60 bg-[#0E1929]/85 backdrop-blur-xl border-r border-white/10 flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 lg:w-60 2xl:w-64 3xl:w-72 bg-[#0E1929]/85 backdrop-blur-xl border-r border-white/10 flex flex-col transition-transform duration-200 ${
           open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >

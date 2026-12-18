@@ -45,7 +45,7 @@ export function DashboardLayout() {
         )}
 
         {user?.role === 'admin' && pendingLoginRequests.length > 0 && (
-          <div className="bg-[#F59E0B]/12 backdrop-blur-md border-b border-[#F59E0B]/35 px-4 py-2 flex items-center justify-between gap-2 text-xs text-[#FCD34D]">
+          <div className="bg-[#F59E0B]/12 backdrop-blur-md border-b border-[#F59E0B]/35 px-3 sm:px-4 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#FCD34D]">
             <div className="flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-[#F59E0B] shrink-0" />
               <span>
@@ -68,8 +68,10 @@ export function DashboardLayout() {
           </div>
         )}
 
-        <main className="flex-1 p-4 lg:p-6 overflow-y-auto">
-          <Outlet />
+        <main className="flex-1 p-3 sm:p-4 lg:p-6 2xl:p-8 overflow-y-auto overflow-x-hidden">
+          <div className="max-w-[2400px] mx-auto w-full">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

@@ -24,7 +24,7 @@ export function ActivityLogsPage() {
         <EmptyDataState title="NO ACTIVITY LOGS" description="User and system actions are recorded here automatically." />
       ) : (
         <div className="bg-[#172536] border border-[#22344A] rounded-xl p-4 overflow-x-auto">
-          <table className="w-full text-xs text-left">
+          <table className="w-full min-w-[680px] text-xs text-left">
             <thead className="text-slate-400 border-b border-[#22344A]">
               <tr>
                 <th className="py-2 pr-3">Timestamp (IST)</th>

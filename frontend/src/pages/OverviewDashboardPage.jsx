@@ -171,7 +171,7 @@ export function OverviewDashboardPage() {
       )}
 
       {/* Row 1: Three Tanks (T1, T2, T3) + Total Water Supply Today */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {['T1', 'T2', 'T3'].map((id) => (
           <TankVisualCard
             key={id}
@@ -232,7 +232,7 @@ export function OverviewDashboardPage() {
       </div>
 
       {/* Row 2: Pipeline 1, Pipeline 2, Pump Status, Valve 1 & 2, Pump Current Gauge */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 gap-3 sm:gap-4">
         <div className="xl:col-span-3">
           <PipelineCard
             pipelineId="Pipeline 1"
@@ -372,13 +372,13 @@ export function OverviewDashboardPage() {
       </div>
 
       {/* Row 3: Water Flow Trend + Tank Level Trend + Quick Controls */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-12 gap-3 sm:gap-4">
         <div className="xl:col-span-4 glass-card rounded-2xl p-4">
           <h3 className="text-sm font-semibold text-[#E2E8F0] mb-3">Water Flow Trend (L/min)</h3>
           {flowTrendData.length === 0 ? (
             <EmptyDataState title="NO DATA AVAILABLE" description="No flow readings recorded yet." />
           ) : (
-            <div className="h-52">
+            <div className="h-52 sm:h-56 2xl:h-64 3xl:h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={flowTrendData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
@@ -406,7 +406,7 @@ export function OverviewDashboardPage() {
           {levelTrendData.length === 0 ? (
             <EmptyDataState title="NO DATA AVAILABLE" description="No level readings recorded yet." />
           ) : (
-            <div className="h-52">
+            <div className="h-52 sm:h-56 2xl:h-64 3xl:h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={levelTrendData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
@@ -430,7 +430,7 @@ export function OverviewDashboardPage() {
           )}
         </div>
 
-        <div className="xl:col-span-3 glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div className="lg:col-span-2 xl:col-span-3 glass-card rounded-2xl p-4 flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-semibold text-[#E2E8F0]">Quick Controls</h3>
             <p className="text-[11px] text-slate-400 mt-0.5">
@@ -492,7 +492,7 @@ export function OverviewDashboardPage() {
       </div>
 
       {/* Row 4: Recent Alerts + Sensor Health / Network / Last Update */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4">
         <div className="xl:col-span-7 glass-card rounded-2xl p-4">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
@@ -514,17 +514,17 @@ export function OverviewDashboardPage() {
               {recentAlerts.slice(0, 3).map((a) => (
                 <div
                   key={a._id}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl glass-panel text-xs"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl glass-panel text-xs max-w-full"
                 >
                   <StatusBadge state={a.severity} />
-                  <span className="text-slate-200 truncate max-w-xs">{a.message}</span>
+                  <span className="text-slate-200 truncate max-w-full sm:max-w-xs">{a.message}</span>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="xl:col-span-5 grid grid-cols-3 gap-3">
+        <div className="xl:col-span-5 grid grid-cols-1 xs:grid-cols-3 gap-3">
           <div className="glass-card rounded-2xl p-3 flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl glass-panel flex items-center justify-center shrink-0">
               <HeartPulse className="w-5 h-5 text-[#22C55E]" />

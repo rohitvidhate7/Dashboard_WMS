@@ -48,7 +48,7 @@ export function LiveMonitoringPage() {
       {/* Live Physical Path Diagram */}
       <div className="bg-[#172536] border border-[#22344A] rounded-xl p-5">
         <h3 className="text-sm font-semibold text-[#E2E8F0] mb-4">Sequential Water Distribution Path</h3>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-3 items-center text-center text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 items-center text-center text-xs">
           <div className="p-3 rounded-lg bg-[#0B1220] border border-[#22344A]">
             <p className="text-[#06B6D4] font-mono">T1 (LS-01)</p>
             <p className="text-base font-bold mt-1">
@@ -139,7 +139,7 @@ export function LiveMonitoringPage() {
             variant={connectivity.online ? 'nodata' : 'offline'}
           />
         ) : (
-          <div className="h-80">
+          <div className="h-64 sm:h-80 2xl:h-96">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#22344A" />

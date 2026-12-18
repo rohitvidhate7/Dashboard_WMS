@@ -3,6 +3,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      screens: {
+        xs: '380px',
+        '3xl': '1920px'
+      },
       colors: {
         navy: {
           bg: '#0B1220',

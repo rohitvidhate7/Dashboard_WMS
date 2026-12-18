@@ -65,7 +65,7 @@ export function TankMonitoringPage() {
         <div className="p-3 rounded-lg bg-[#172536] border border-[#06B6D4]/40 text-xs">{notice}</div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {tanks.map((tank) => {
           const sensorId = tank.sensorId;
           const f = forms[tank.tankId] || {};
@@ -80,7 +80,7 @@ export function TankMonitoringPage() {
 
               <div className="bg-[#172536] border border-[#22344A] rounded-xl p-4 space-y-3 text-xs">
                 <p className="font-semibold text-[#E2E8F0]">Geometry & Threshold Configuration ({tank.tankId})</p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 xs:grid-cols-2 gap-2">
                   <div>
                     <label className="text-slate-400 block mb-1">Geometry Type</label>
                     <select
