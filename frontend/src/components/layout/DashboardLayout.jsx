@@ -14,15 +14,21 @@ export function DashboardLayout() {
   const hardwareOnline = latestData?.connectivity?.online === true;
 
   return (
-    <div className="min-h-screen flex bg-[#0B1220] text-[#E2E8F0]">
+    <div className="min-h-screen flex bg-[#0B1220] text-[#E2E8F0] relative overflow-x-hidden">
+      {/* Subtle ambient background glow for glassmorphic depth */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute -top-32 left-64 w-96 h-96 rounded-full bg-[#06B6D4]/8 blur-[120px]" />
+        <div className="absolute bottom-0 right-12 w-[28rem] h-[28rem] rounded-full bg-[#2563EB]/10 blur-[140px]" />
+      </div>
+
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 relative z-10">
         <Topbar onMenuClick={() => setSidebarOpen(true)} />
 
         {/* Truthful Hardware & Real-Time Connection Banners */}
         {!hardwareOnline && latestData && (
-          <div className="bg-[#EF4444]/15 border-b border-[#EF4444]/40 px-4 py-2 flex items-center gap-2 text-xs text-[#FCA5A5]">
+          <div className="bg-[#EF4444]/12 backdrop-blur-md border-b border-[#EF4444]/35 px-4 py-2 flex items-center gap-2 text-xs text-[#FCA5A5]">
             <WifiOff className="w-4 h-4 text-[#EF4444] shrink-0" />
             <span className="font-semibold">DEVICE OFFLINE – REAL HARDWARE DATA UNAVAILABLE.</span>
             <span className="hidden sm:inline text-slate-300">
@@ -32,14 +38,14 @@ export function DashboardLayout() {
         )}
 
         {socketStatus === 'DISCONNECTED' && (
-          <div className="bg-[#F59E0B]/15 border-b border-[#F59E0B]/40 px-4 py-1.5 flex items-center gap-2 text-xs text-[#FCD34D]">
+          <div className="bg-[#F59E0B]/12 backdrop-blur-md border-b border-[#F59E0B]/35 px-4 py-1.5 flex items-center gap-2 text-xs text-[#FCD34D]">
             <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0" />
             <span>Socket.IO disconnected – real-time push updates are currently unavailable.</span>
           </div>
         )}
 
         {user?.role === 'admin' && pendingLoginRequests.length > 0 && (
-          <div className="bg-[#F59E0B]/15 border-b border-[#F59E0B]/40 px-4 py-2 flex items-center justify-between gap-2 text-xs text-[#FCD34D]">
+          <div className="bg-[#F59E0B]/12 backdrop-blur-md border-b border-[#F59E0B]/35 px-4 py-2 flex items-center justify-between gap-2 text-xs text-[#FCD34D]">
             <div className="flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-[#F59E0B] shrink-0" />
               <span>
@@ -49,7 +55,7 @@ export function DashboardLayout() {
             </div>
             <Link
               to="/users"
-              className="px-3 py-1 rounded bg-[#F59E0B] text-[#0B1220] font-bold hover:bg-amber-400 shrink-0"
+              className="px-3 py-1 rounded-lg bg-[#F59E0B] text-[#0B1220] font-bold hover:bg-amber-400 shrink-0 shadow-sm"
             >
               Review &amp; Approve/Reject
             </Link>
@@ -57,7 +63,7 @@ export function DashboardLayout() {
         )}
 
         {fetchError && (
-          <div className="bg-[#EF4444]/15 border-b border-[#EF4444]/40 px-4 py-1.5 text-xs text-[#FCA5A5]">
+          <div className="bg-[#EF4444]/15 backdrop-blur-md border-b border-[#EF4444]/40 px-4 py-1.5 text-xs text-[#FCA5A5]">
             Backend error: {fetchError}
           </div>
         )}

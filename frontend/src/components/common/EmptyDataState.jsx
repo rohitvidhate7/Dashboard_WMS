@@ -9,10 +9,10 @@ export function EmptyDataState({
   const Icon = variant === 'offline' ? WifiOff : variant === 'error' ? AlertTriangle : Database;
   const borderCls =
     variant === 'offline'
-      ? 'border-[#EF4444]/40 bg-[#EF4444]/5'
+      ? 'glass-card border-[#EF4444]/40 bg-[#EF4444]/5'
       : variant === 'stale'
-      ? 'border-[#F59E0B]/40 bg-[#F59E0B]/5'
-      : 'border-[#22344A] bg-[#172536]/60';
+      ? 'glass-card border-[#F59E0B]/40 bg-[#F59E0B]/5'
+      : 'glass-card';
 
   const iconCls =
     variant === 'offline'

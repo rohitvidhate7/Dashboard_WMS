@@ -113,27 +113,35 @@ export function OverviewDashboardPage() {
 
   return (
     <div className="space-y-4">
-      {/* Top Welcome Hero Banner matching reference layout */}
-      <div className="relative overflow-hidden rounded-xl border border-[#223B58] bg-gradient-to-r from-[#10223A] via-[#132945] to-[#0B1728] p-4 lg:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 z-10">
-          <div className="w-10 h-10 rounded-full bg-[#06B6D4]/20 border border-[#06B6D4]/40 flex items-center justify-center text-[#38BDF8]">
+      {/* Glassmorphic Hero Welcome Banner */}
+      <div className="glass-card relative overflow-hidden rounded-2xl p-4 lg:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06B6D4]/10 via-transparent to-[#2563EB]/12 pointer-events-none" />
+        <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#06B6D4]/10 blur-3xl pointer-events-none" />
+
+        <div className="flex items-center gap-3.5 z-10">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#06B6D4]/25 to-[#2563EB]/25 border border-[#06B6D4]/40 flex items-center justify-center text-[#38BDF8] shadow-[0_0_20px_rgba(6,182,212,0.2)]">
             <Droplet className="w-5 h-5 fill-[#06B6D4]/40" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-[#E2E8F0]">Welcome, {user?.name || 'Operator'}!</h2>
+            <h2 className="text-lg font-bold text-[#E2E8F0] tracking-tight">
+              Welcome, {user?.name || 'Operator'}!
+            </h2>
             <p className="text-xs text-slate-300">
-              Real-Time Industrial Water Management Dashboard • T1 → Common Pump → Pipeline 1 &amp; 2
+              Real-Time Industrial Water Management • Source T1 → Common Pump → Pipeline 1 &amp; 2 (Sequential)
             </p>
           </div>
         </div>
 
-        <div className="z-10 flex items-center gap-2">
+        <div className="z-10 flex items-center gap-2.5 flex-wrap">
+          <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] glass-panel text-slate-300">
+            Valid Sensors: <strong className="text-[#38BDF8]">{connectivity.online ? `${validSensorsCount}/6` : '0/6'}</strong>
+          </span>
           <span
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border backdrop-blur-md ${
               !connectivity.online
                 ? 'bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/40'
                 : systemHealthy
-                ? 'bg-[#22C55E]/15 text-[#4ADE80] border-[#22C55E]/40'
+                ? 'bg-[#22C55E]/15 text-[#4ADE80] border-[#22C55E]/40 shadow-[0_0_16px_rgba(34,197,94,0.18)]'
                 : 'bg-[#F59E0B]/15 text-[#FCD34D] border-[#F59E0B]/40'
             }`}
           >
@@ -157,7 +165,7 @@ export function OverviewDashboardPage() {
       </div>
 
       {cmdFeedback && (
-        <div className="px-4 py-2 rounded-lg bg-[#172536] border border-[#06B6D4]/40 text-xs text-[#E2E8F0]">
+        <div className="glass-card px-4 py-2.5 rounded-xl border-[#06B6D4]/40 text-xs text-[#E2E8F0]">
           {cmdFeedback}
         </div>
       )}
@@ -180,28 +188,31 @@ export function OverviewDashboardPage() {
           />
         ))}
 
-        {/* Total Water Supply Today Card */}
-        <div className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4 flex flex-col justify-between shadow-lg">
-          <div className="flex items-center gap-2">
-            <Droplet className="w-4 h-4 text-[#06B6D4] fill-[#06B6D4]/40" />
+        {/* Total Water Supply Today Glass Card */}
+        <div className="glass-card rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-[#2563EB]/12 blur-2xl pointer-events-none" />
+          <div className="flex items-center gap-2 relative">
+            <div className="w-7 h-7 rounded-lg glass-panel flex items-center justify-center">
+              <Droplet className="w-3.5 h-3.5 text-[#38BDF8] fill-[#06B6D4]/40" />
+            </div>
             <h3 className="text-sm font-semibold text-[#E2E8F0]">Total Water Supply Today</h3>
           </div>
 
-          <div className="flex items-center justify-between my-3">
+          <div className="flex items-center justify-between my-3 relative">
             <div>
-              <p className="text-3xl font-bold text-[#E2E8F0]">
+              <p className="text-3xl font-bold text-[#E2E8F0] tracking-tight">
                 {totalToday !== null ? `${formatNumber(totalToday, 1)} L` : 'NO DATA'}
               </p>
               <p className="text-[11px] text-slate-400 mt-1">
                 {totalToday !== null ? 'Calibrated FS-01 + FS-02 sum' : 'Awaiting calibrated flow records'}
               </p>
             </div>
-            <div className="w-16 h-16 rounded-full border-2 border-[#06B6D4]/50 bg-[#0B1220] flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.25)]">
+            <div className="w-16 h-16 rounded-full border border-[#06B6D4]/40 glass-panel flex items-center justify-center shadow-[0_0_24px_rgba(6,182,212,0.22)]">
               <Droplet className="w-7 h-7 text-[#38BDF8] fill-[#06B6D4]/40" />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#22344A]/80 text-xs">
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs relative">
             <div>
               <p className="text-slate-400 text-[11px]">Industry 1</p>
               <p className="font-bold text-[#E2E8F0]">
@@ -254,17 +265,17 @@ export function OverviewDashboardPage() {
           />
         </div>
 
-        {/* Pump Status Card */}
-        <div className="xl:col-span-2 bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4 flex flex-col justify-between">
+        {/* Pump Status Glass Card */}
+        <div className="xl:col-span-2 glass-card rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-semibold text-[#E2E8F0]">Pump Status</h3>
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
                 !connectivity.online
-                  ? 'bg-[#EF4444]/15 text-[#FCA5A5]'
+                  ? 'bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/35'
                   : pumpRunning
-                  ? 'bg-[#22C55E] text-white'
-                  : 'bg-slate-700 text-slate-300'
+                  ? 'bg-[#22C55E]/20 text-[#4ADE80] border-[#22C55E]/40 shadow-[0_0_12px_rgba(34,197,94,0.25)]'
+                  : 'bg-white/5 text-slate-300 border-white/15'
               }`}
             >
               <Power className="w-3 h-3" />
@@ -273,18 +284,22 @@ export function OverviewDashboardPage() {
           </div>
 
           <div className="my-2 flex items-center justify-center">
-            <svg viewBox="0 0 120 64" className="w-28 h-16">
-              <rect x="14" y="18" width="52" height="32" rx="6" fill="#2563EB" stroke="#60A5FA" strokeWidth="1.5" />
+            <svg viewBox="0 0 120 64" className="w-28 h-16 drop-shadow-[0_0_10px_rgba(37,99,235,0.25)]">
+              <rect x="14" y="18" width="52" height="32" rx="6" fill="#2563EB" fillOpacity="0.85" stroke="#60A5FA" strokeWidth="1.5" />
               <line x1="24" y1="22" x2="24" y2="46" stroke="#93C5FD" strokeWidth="2" />
               <line x1="34" y1="22" x2="34" y2="46" stroke="#93C5FD" strokeWidth="2" />
               <line x1="44" y1="22" x2="44" y2="46" stroke="#93C5FD" strokeWidth="2" />
               <rect x="66" y="27" width="16" height="14" fill="#64748B" />
               <circle cx="90" cy="34" r="14" fill="#1D4ED8" stroke="#38BDF8" strokeWidth="2" />
+              <g className={connectivity.online && pumpRunning ? 'origin-[90px_34px] animate-spin' : ''}>
+                <line x1="82" y1="34" x2="98" y2="34" stroke="#BAE6FD" strokeWidth="2" />
+                <line x1="90" y1="26" x2="90" y2="42" stroke="#BAE6FD" strokeWidth="2" />
+              </g>
               <rect x="85" y="10" width="10" height="12" fill="#94A3B8" />
             </svg>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs border-t border-[#22344A]/80 pt-2">
+          <div className="grid grid-cols-2 gap-2 text-xs border-t border-white/10 pt-2">
             <div>
               <p className="text-[10px] text-slate-400">Current</p>
               <p className="font-bold text-[#E2E8F0]">
@@ -295,14 +310,14 @@ export function OverviewDashboardPage() {
             </div>
             <div className="text-right">
               <p className="text-[10px] text-slate-400">Mode</p>
-              <p className="font-bold text-[#06B6D4]">
+              <p className="font-bold text-[#38BDF8]">
                 {connectivity.online ? device?.reportedState?.pumpMode || 'UNKNOWN' : 'OFFLINE'}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Valve 1 & Valve 2 Mini Cards */}
+        {/* Valve 1 & Valve 2 Glass Mini Cards */}
         <div className="xl:col-span-2 grid grid-cols-2 gap-3">
           {[
             { id: 'V-01', title: 'Valve 1', sub: 'Pipeline 1', isOpen: v1Open },
@@ -310,7 +325,7 @@ export function OverviewDashboardPage() {
           ].map((v) => (
             <div
               key={v.id}
-              className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-3 flex flex-col items-center justify-between text-center"
+              className="glass-card rounded-2xl p-3 flex flex-col items-center justify-between text-center"
             >
               <div>
                 <p className="text-xs font-semibold text-[#E2E8F0]">{v.title}</p>
@@ -319,7 +334,14 @@ export function OverviewDashboardPage() {
               <svg viewBox="0 0 60 60" className="w-12 h-12 my-1">
                 <rect x="16" y="8" width="28" height="6" rx="2" fill={v.isOpen ? '#22C55E' : '#64748B'} />
                 <rect x="27" y="14" width="6" height="14" fill="#94A3B8" />
-                <circle cx="30" cy="36" r="11" fill="#1E293B" stroke="#94A3B8" strokeWidth="2" />
+                <circle
+                  cx="30"
+                  cy="36"
+                  r="11"
+                  fill="#0B1220"
+                  stroke={v.isOpen ? '#22C55E' : '#64748B'}
+                  strokeWidth="2"
+                />
                 <rect x="8" y="32" width="44" height="8" rx="2" fill="#475569" fillOpacity="0.6" />
               </svg>
               <span
@@ -329,8 +351,8 @@ export function OverviewDashboardPage() {
                     : v.isOpen === true
                     ? 'bg-[#22C55E]/20 text-[#4ADE80] border-[#22C55E]/50'
                     : v.isOpen === false
-                    ? 'bg-slate-700/60 text-slate-300 border-slate-600'
-                    : 'bg-slate-800 text-slate-400 border-slate-700'
+                    ? 'bg-white/5 text-slate-300 border-white/15'
+                    : 'bg-slate-800/60 text-slate-400 border-white/10'
                 }`}
               >
                 {!connectivity.online ? 'OFFLINE' : v.isOpen === true ? 'OPEN' : v.isOpen === false ? 'CLOSED' : 'UNKNOWN'}
@@ -351,7 +373,7 @@ export function OverviewDashboardPage() {
 
       {/* Row 3: Water Flow Trend + Tank Level Trend + Quick Controls */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        <div className="xl:col-span-4 bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4">
+        <div className="xl:col-span-4 glass-card rounded-2xl p-4">
           <h3 className="text-sm font-semibold text-[#E2E8F0] mb-3">Water Flow Trend (L/min)</h3>
           {flowTrendData.length === 0 ? (
             <EmptyDataState title="NO DATA AVAILABLE" description="No flow readings recorded yet." />
@@ -359,10 +381,17 @@ export function OverviewDashboardPage() {
             <div className="h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={flowTrendData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#22344A" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
                   <XAxis dataKey="time" stroke="#94A3B8" fontSize={10} />
                   <YAxis stroke="#94A3B8" fontSize={10} />
-                  <Tooltip contentStyle={{ backgroundColor: '#111D2A', borderColor: '#22344A' }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'rgba(15, 27, 43, 0.9)',
+                      backdropFilter: 'blur(10px)',
+                      borderColor: 'rgba(148, 163, 184, 0.2)',
+                      borderRadius: '10px'
+                    }}
+                  />
                   <Legend wrapperStyle={{ fontSize: '11px' }} />
                   <Line type="monotone" dataKey="Pipeline1" name="Pipeline 1" stroke="#06B6D4" strokeWidth={2} dot={false} connectNulls={false} />
                   <Line type="monotone" dataKey="Pipeline2" name="Pipeline 2" stroke="#F59E0B" strokeWidth={2} dot={false} connectNulls={false} />
@@ -372,7 +401,7 @@ export function OverviewDashboardPage() {
           )}
         </div>
 
-        <div className="xl:col-span-5 bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4">
+        <div className="xl:col-span-5 glass-card rounded-2xl p-4">
           <h3 className="text-sm font-semibold text-[#E2E8F0] mb-3">Tank Level Trend (%)</h3>
           {levelTrendData.length === 0 ? (
             <EmptyDataState title="NO DATA AVAILABLE" description="No level readings recorded yet." />
@@ -380,10 +409,17 @@ export function OverviewDashboardPage() {
             <div className="h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={levelTrendData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#22344A" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
                   <XAxis dataKey="time" stroke="#94A3B8" fontSize={10} />
                   <YAxis domain={[0, 100]} stroke="#94A3B8" fontSize={10} />
-                  <Tooltip contentStyle={{ backgroundColor: '#111D2A', borderColor: '#22344A' }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'rgba(15, 27, 43, 0.9)',
+                      backdropFilter: 'blur(10px)',
+                      borderColor: 'rgba(148, 163, 184, 0.2)',
+                      borderRadius: '10px'
+                    }}
+                  />
                   <Legend wrapperStyle={{ fontSize: '11px' }} />
                   <Line type="monotone" dataKey="T1" stroke="#06B6D4" strokeWidth={2} dot={false} connectNulls={false} />
                   <Line type="monotone" dataKey="T2" stroke="#22C55E" strokeWidth={2} dot={false} connectNulls={false} />
@@ -394,12 +430,12 @@ export function OverviewDashboardPage() {
           )}
         </div>
 
-        <div className="xl:col-span-3 bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4 flex flex-col justify-between">
+        <div className="xl:col-span-3 glass-card rounded-2xl p-4 flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-semibold text-[#E2E8F0]">Quick Controls</h3>
             <p className="text-[11px] text-slate-400 mt-0.5">
               {connectivity.online
-                ? 'Commands require hardware acknowledgement'
+                ? 'Commands require STM32 acknowledgement'
                 : 'Disabled: DEVICE OFFLINE'}
             </p>
           </div>
@@ -408,14 +444,14 @@ export function OverviewDashboardPage() {
             <button
               disabled={!canControl}
               onClick={() => sendQuickCommand('/control/pump', { action: 'PUMP_ON' })}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#2563EB] hover:bg-blue-600 disabled:opacity-40 text-xs font-semibold text-white"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#2563EB]/90 hover:bg-blue-500 disabled:opacity-40 text-xs font-semibold text-white ring-1 ring-white/15 transition-all"
             >
               <Play className="w-3.5 h-3.5" /> Pump ON
             </button>
             <button
               disabled={!canControl}
               onClick={() => sendQuickCommand('/control/pump', { action: 'PUMP_OFF' })}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#991B1B] hover:bg-red-700 disabled:opacity-40 text-xs font-semibold text-white"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#991B1B]/90 hover:bg-red-700 disabled:opacity-40 text-xs font-semibold text-white ring-1 ring-white/15 transition-all"
             >
               <Square className="w-3.5 h-3.5" /> Pump OFF
             </button>
@@ -427,7 +463,7 @@ export function OverviewDashboardPage() {
                   action: v1Open ? 'VALVE_CLOSE' : 'VALVE_OPEN'
                 })
               }
-              className="py-2.5 px-2 rounded-lg bg-[#15803D] hover:bg-green-700 disabled:opacity-40 text-xs font-semibold text-white"
+              className="py-2.5 px-2 rounded-xl bg-[#15803D]/90 hover:bg-green-600 disabled:opacity-40 text-xs font-semibold text-white ring-1 ring-white/15 transition-all"
             >
               Valve 1 {v1Open ? 'Close' : 'Open'}
             </button>
@@ -439,7 +475,7 @@ export function OverviewDashboardPage() {
                   action: v2Open ? 'VALVE_CLOSE' : 'VALVE_OPEN'
                 })
               }
-              className="py-2.5 px-2 rounded-lg bg-[#334155] hover:bg-slate-600 disabled:opacity-40 text-xs font-semibold text-white"
+              className="py-2.5 px-2 rounded-xl glass-panel hover:border-[#06B6D4]/50 disabled:opacity-40 text-xs font-semibold text-white transition-all"
             >
               Valve 2 {v2Open ? 'Close' : 'Open'}
             </button>
@@ -448,16 +484,16 @@ export function OverviewDashboardPage() {
           <button
             disabled={!canControl}
             onClick={() => sendQuickCommand('/control/pump', { action: 'EMERGENCY_STOP' })}
-            className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#EF4444] to-[#B91C1C] hover:opacity-90 disabled:opacity-40 text-xs font-bold text-white flex items-center justify-center gap-2 shadow-lg"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#EF4444] to-[#B91C1C] hover:opacity-95 disabled:opacity-40 text-xs font-bold text-white flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(239,68,68,0.3)] ring-1 ring-white/20"
           >
             <ShieldAlert className="w-4 h-4" /> Emergency Stop
           </button>
         </div>
       </div>
 
-      {/* Row 4: Recent Alerts + Device Health / Network / Last Update */}
+      {/* Row 4: Recent Alerts + Sensor Health / Network / Last Update */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        <div className="xl:col-span-7 bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4">
+        <div className="xl:col-span-7 glass-card rounded-2xl p-4">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />
@@ -478,7 +514,7 @@ export function OverviewDashboardPage() {
               {recentAlerts.slice(0, 3).map((a) => (
                 <div
                   key={a._id}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0B1220]/80 border border-[#22344A] text-xs"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl glass-panel text-xs"
                 >
                   <StatusBadge state={a.severity} />
                   <span className="text-slate-200 truncate max-w-xs">{a.message}</span>
@@ -489,8 +525,10 @@ export function OverviewDashboardPage() {
         </div>
 
         <div className="xl:col-span-5 grid grid-cols-3 gap-3">
-          <div className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-3 flex items-center gap-2.5">
-            <HeartPulse className="w-6 h-6 text-[#22C55E] shrink-0" />
+          <div className="glass-card rounded-2xl p-3 flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl glass-panel flex items-center justify-center shrink-0">
+              <HeartPulse className="w-5 h-5 text-[#22C55E]" />
+            </div>
             <div>
               <p className="text-[11px] text-slate-400">Sensor Health</p>
               <p className="text-sm font-bold text-[#E2E8F0]">
@@ -499,12 +537,14 @@ export function OverviewDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-3 flex items-center gap-2.5">
-            {connectivity.online ? (
-              <Wifi className="w-6 h-6 text-[#22C55E] shrink-0" />
-            ) : (
-              <WifiOff className="w-6 h-6 text-[#EF4444] shrink-0" />
-            )}
+          <div className="glass-card rounded-2xl p-3 flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl glass-panel flex items-center justify-center shrink-0">
+              {connectivity.online ? (
+                <Wifi className="w-5 h-5 text-[#22C55E]" />
+              ) : (
+                <WifiOff className="w-5 h-5 text-[#EF4444]" />
+              )}
+            </div>
             <div>
               <p className="text-[11px] text-slate-400">Network</p>
               <p className={`text-sm font-bold ${connectivity.online ? 'text-[#4ADE80]' : 'text-[#FCA5A5]'}`}>
@@ -513,8 +553,10 @@ export function OverviewDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-3 flex items-center gap-2.5">
-            <Clock className="w-6 h-6 text-[#06B6D4] shrink-0" />
+          <div className="glass-card rounded-2xl p-3 flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl glass-panel flex items-center justify-center shrink-0">
+              <Clock className="w-5 h-5 text-[#06B6D4]" />
+            </div>
             <div>
               <p className="text-[11px] text-slate-400">Last Update</p>
               <p className="text-sm font-bold text-[#E2E8F0]">

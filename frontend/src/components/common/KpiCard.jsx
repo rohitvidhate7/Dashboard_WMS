@@ -15,14 +15,14 @@ export function KpiCard({
   const hasValue = value !== null && value !== undefined && value !== '';
 
   return (
-    <div className="bg-[#172536] border border-[#22344A] rounded-xl p-4 flex flex-col justify-between hover:border-[#2563EB]/60 transition-colors">
+    <div className="glass-card rounded-2xl p-4 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">{title}</p>
-          {sensorId && <p className="text-[11px] text-[#06B6D4] font-mono mt-0.5">{sensorId}</p>}
+          {sensorId && <p className="text-[11px] text-[#38BDF8] font-mono mt-0.5">{sensorId}</p>}
         </div>
         {Icon && (
-          <div className="p-2 rounded-lg bg-[#0B1220]/70 border border-[#22344A] text-[#06B6D4]">
+          <div className="p-2 rounded-xl glass-panel text-[#38BDF8]">
             <Icon className="w-4 h-4" />
           </div>
         )}
@@ -40,7 +40,7 @@ export function KpiCard({
         {subtitle && <p className="text-xs text-slate-400 mt-1">{subtitle}</p>}
       </div>
 
-      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#22344A]/80">
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
         <StatusBadge state={status} />
         <span className="text-[10px] text-slate-400 truncate" title={formatIstDateTime(lastUpdated)}>
           {lastUpdated ? formatIstDateTime(lastUpdated) : 'No timestamp'}

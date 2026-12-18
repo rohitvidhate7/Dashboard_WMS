@@ -34,14 +34,16 @@ export function PipelineCard({
     uiState === 'OFFLINE' || uiState === 'SENSOR_ERROR'
       ? 'bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/40'
       : isActive
-      ? 'bg-[#22C55E]/20 text-[#4ADE80] border-[#22C55E]/40'
-      : 'bg-slate-700/50 text-slate-300 border-slate-600/50';
+      ? 'bg-[#22C55E]/20 text-[#4ADE80] border-[#22C55E]/40 shadow-[0_0_12px_rgba(34,197,94,0.2)]'
+      : 'bg-white/5 text-slate-300 border-white/15';
 
   return (
-    <div className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4 flex flex-col justify-between">
+    <div className="glass-card rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <Droplet className="w-4 h-4 text-[#06B6D4] fill-[#06B6D4]/40 shrink-0" />
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-6 h-6 rounded-lg glass-panel flex items-center justify-center shrink-0">
+            <Droplet className="w-3.5 h-3.5 text-[#38BDF8] fill-[#06B6D4]/40" />
+          </div>
           <h3 className="text-xs font-semibold text-[#E2E8F0] truncate">
             {pipelineId} – {industryLabel}
           </h3>
@@ -51,7 +53,22 @@ export function PipelineCard({
         </span>
       </div>
 
-      {/* Pipe & Flow Sparkline row */}
+      {/* Animated pipe flow indicator */}
+      <svg viewBox="0 0 220 16" className="w-full h-3 my-1">
+        <rect x="0" y="5" width="220" height="6" rx="3" fill="#0B1220" stroke="#22344A" strokeWidth="1" />
+        <line
+          x1="4"
+          y1="8"
+          x2="216"
+          y2="8"
+          stroke={isActive ? '#06B6D4' : '#334155'}
+          strokeWidth="2.5"
+          strokeDasharray="6 6"
+          className={isActive ? 'animate-flow-dash' : ''}
+        />
+      </svg>
+
+      {/* Metrics & Sparkline */}
       <div className="flex items-end justify-between gap-2 mt-1">
         <div className="space-y-2">
           <div>
@@ -93,7 +110,7 @@ export function PipelineCard({
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-2 mt-2 border-t border-[#22344A]/80 text-[10px] text-slate-400">
+      <div className="flex items-center justify-between pt-2 mt-2 border-t border-white/10 text-[10px] text-slate-400">
         <span>
           {valveId}:{' '}
           <strong className={valveOpen ? 'text-[#4ADE80]' : 'text-slate-300'}>

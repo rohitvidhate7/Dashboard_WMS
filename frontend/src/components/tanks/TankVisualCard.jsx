@@ -52,27 +52,33 @@ export function TankVisualCard({ tank, reading, sensorState, lastUpdated }) {
   }
 
   return (
-    <div className="bg-gradient-to-b from-[#172536] to-[#111D2D] border border-[#223B58] rounded-xl p-4 flex flex-col justify-between shadow-lg">
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2">
-          <Droplet className="w-4 h-4 text-[#06B6D4] fill-[#06B6D4]/40" />
-          <h3 className="text-sm font-semibold text-[#E2E8F0]">
+    <div className="glass-card rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
+      <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-[#06B6D4]/8 blur-2xl pointer-events-none" />
+
+      <div className="flex items-center justify-between gap-2 mb-3 relative">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg glass-panel flex items-center justify-center shrink-0">
+            <Droplet className="w-3.5 h-3.5 text-[#38BDF8] fill-[#06B6D4]/40" />
+          </div>
+          <h3 className="text-sm font-semibold text-[#E2E8F0] truncate">
             {tank?.name || `Tank ${tank?.tankId}`} – {tank?.tankId}
           </h3>
         </div>
-        <span className="text-[10px] font-mono text-slate-400">{tank?.sensorId}</span>
+        <span className="px-2 py-0.5 rounded-md glass-panel text-[10px] font-mono text-[#38BDF8] shrink-0">
+          {tank?.sensorId}
+        </span>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 relative">
         {/* 3D Cylindrical Glass Tank SVG */}
         <div className="w-24 h-32 shrink-0">
-          <svg viewBox="0 0 110 140" className="w-full h-full drop-shadow-[0_0_10px_rgba(6,182,212,0.2)]">
+          <svg viewBox="0 0 110 140" className="w-full h-full drop-shadow-[0_0_14px_rgba(6,182,212,0.2)]">
             <defs>
               <linearGradient id={`glass-${tank?.tankId}`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#94A3B8" stopOpacity="0.35" />
-                <stop offset="30%" stopColor="#E2E8F0" stopOpacity="0.1" />
-                <stop offset="80%" stopColor="#1E293B" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.3" />
+                <stop offset="0%" stopColor="#E2E8F0" stopOpacity="0.28" />
+                <stop offset="22%" stopColor="#E2E8F0" stopOpacity="0.08" />
+                <stop offset="78%" stopColor="#0F172A" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.25" />
               </linearGradient>
               <linearGradient id={`liq-${tank?.tankId}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#38BDF8" />
@@ -85,7 +91,7 @@ export function TankVisualCard({ tank, reading, sensorState, lastUpdated }) {
 
             {/* Cap & Flange */}
             <rect x="42" y="10" width="26" height="8" rx="2" fill="#475569" />
-            <ellipse cx="55" cy="24" rx="37" ry="7" fill="#1E293B" stroke="#64748B" strokeWidth="1.5" />
+            <ellipse cx="55" cy="24" rx="37" ry="7" fill="#1E293B" stroke="#64748B" strokeWidth="1.4" />
 
             {/* Tank dark interior */}
             <rect
@@ -94,9 +100,9 @@ export function TankVisualCard({ tank, reading, sensorState, lastUpdated }) {
               width="74"
               height="98"
               rx="10"
-              fill="#08101C"
+              fill="#070E1A"
               stroke={uiState === 'OFFLINE' || uiState === 'SENSOR_ERROR' ? '#EF4444' : '#475569'}
-              strokeWidth="1.8"
+              strokeWidth="1.6"
             />
 
             {/* Real Water Level Fill */}
@@ -111,27 +117,37 @@ export function TankVisualCard({ tank, reading, sensorState, lastUpdated }) {
                   fillOpacity={isValid ? '0.88' : '0.35'}
                   className="transition-all duration-700"
                 />
+                <path
+                  d={`M 10 ${waterTopY} Q 35 ${waterTopY - 4}, 55 ${waterTopY} T 105 ${waterTopY} V 130 H 10 Z`}
+                  fill="#7DD3FC"
+                  fillOpacity={isValid ? '0.38' : '0.15'}
+                  className={isValid ? 'animate-wave' : ''}
+                />
                 <ellipse
                   cx="55"
                   cy={waterTopY}
                   rx="37"
-                  ry="5"
-                  fill="#7DD3FC"
-                  fillOpacity={isValid ? '0.7' : '0.25'}
+                  ry="4.5"
+                  fill="#BAE6FD"
+                  fillOpacity={isValid ? '0.55' : '0.2'}
                 />
               </g>
             )}
 
-            {/* Glass reflection overlay */}
+            {/* Glass reflection overlay & gauge ticks */}
             <rect x="18" y="24" width="74" height="98" rx="10" fill={`url(#glass-${tank?.tankId})`} />
-            <ellipse cx="55" cy="122" rx="37" ry="6" fill="none" stroke="#64748B" strokeWidth="1.5" />
+            {[25, 50, 75].map((m) => {
+              const ty = 120 - (m / 100) * 92;
+              return <line key={m} x1="20" y1={ty} x2="28" y2={ty} stroke="#94A3B8" strokeOpacity="0.45" strokeWidth="1" />;
+            })}
+            <ellipse cx="55" cy="122" rx="37" ry="6" fill="none" stroke="#64748B" strokeWidth="1.4" />
           </svg>
         </div>
 
         {/* Right Side Metrics */}
         <div className="flex-1 min-w-0 space-y-2">
           <div>
-            <p className="text-3xl font-bold text-[#E2E8F0] leading-none">
+            <p className="text-3xl font-bold text-[#E2E8F0] leading-none tracking-tight">
               {pct !== null ? `${formatNumber(pct, 0)}%` : '--%'}
             </p>
             <p className="text-xs text-slate-300 mt-1">
@@ -144,19 +160,20 @@ export function TankVisualCard({ tank, reading, sensorState, lastUpdated }) {
           </div>
 
           {/* Progress Bar */}
-          <div className="w-full h-2 rounded-full bg-[#0B1220] border border-[#22344A] overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-[#08101C]/90 border border-white/10 overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-700"
               style={{
                 width: `${pct !== null ? pct : 0}%`,
-                backgroundColor: accent
+                backgroundColor: accent,
+                boxShadow: pct !== null ? `0 0 10px ${accent}` : 'none'
               }}
             />
           </div>
 
           <div className="flex items-center justify-between gap-2 pt-0.5">
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeCls}`}
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border backdrop-blur-sm ${badgeCls}`}
             >
               <BadgeIcon className="w-3 h-3" />
               {badgeLabel}
