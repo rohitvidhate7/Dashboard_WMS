@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: aquamonitor-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        value: https://aquamonitorwms.vercel.app
+      - key: mongodb+srv://rohitvidhate3_db_user:HRdUQYIO3Dz7HJeQ@clustersmartw.tklfwxi.mongodb.net/aquamonitor?retryWrites=true&w=majority
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 12h
+      - key: DEVICE_API_KEY_HASH_SECRET
+        generateValue: true
+      - key: HEARTBEAT_OFFLINE_SECONDS
+        value: "30"
+      - key: TELEMETRY_STALE_SECONDS
+        value: "20"
+      - key: COMMAND_EXPIRY_SECONDS
+        value: "60"
