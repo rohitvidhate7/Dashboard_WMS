@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import { Server as SocketIoServer } from 'socket.io';
 import { validateLiveEnv } from './config/env.js';
 import { connectDatabase } from './config/db.js';
-import { createApp, getAllowedOrigins } from './app.js';
+import { createApp, getAllowedOrigins, isOriginAllowed } from './app.js';
 import { ensureSystemEntities } from './services/bootstrapService.js';
 import { setSocketIo } from './services/socketService.js';
 import { startBackgroundMonitors } from './services/monitorService.js';
@@ -19,7 +19,12 @@ async function startServer() {
   const allowedOrigins = getAllowedOrigins(env.clientOrigin);
   const io = new SocketIoServer(httpServer, {
     cors: {
-      origin: allowedOrigins,
+      origin(origin, callback) {
+        if (isOriginAllowed(origin, allowedOrigins, env.nodeEnv)) {
+          return callback(null, true);
+        }
+        return callback(new Error(`Socket CORS blocked: ${origin}`));
+      },
       credentials: true
     }
   });

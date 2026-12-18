@@ -21,9 +21,11 @@ export function UserManagementPage() {
     setAllRequests(reqRes.data.requests || []);
   }
 
+  const pendingIdsKey = pendingLoginRequests.map((r) => r._id).join(',');
+
   useEffect(() => {
     load();
-  }, [pendingLoginRequests.length]);
+  }, [pendingIdsKey]);
 
   async function approveRequest(reqItem) {
     setNotice('');

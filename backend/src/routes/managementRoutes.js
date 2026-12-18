@@ -474,6 +474,19 @@ router.post(
     loginReq.reviewedAt = new Date();
     await loginReq.save();
 
+    // Also approve any sibling pending requests for this user so no tab stays stuck waiting
+    await LoginRequest.updateMany(
+      { userId: loginReq.userId, status: 'PENDING', _id: { $ne: loginReq._id } },
+      {
+        $set: {
+          status: 'APPROVED',
+          assignedRole,
+          reviewedBy: req.user._id,
+          reviewedAt: loginReq.reviewedAt
+        }
+      }
+    );
+
     emitRealtimeEvent('auth:login-request-updated', loginReq);
 
     await recordActivity({

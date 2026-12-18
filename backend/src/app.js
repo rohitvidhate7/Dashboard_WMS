@@ -20,6 +20,16 @@ export function getAllowedOrigins(clientOriginStr) {
     .filter(Boolean);
 }
 
+export function isOriginAllowed(origin, allowedOrigins, nodeEnv) {
+  if (!origin) return true;
+  const clean = origin.replace(/\/+$/, '');
+  if (allowedOrigins.includes(clean)) return true;
+  if (nodeEnv !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(clean)) {
+    return true;
+  }
+  return false;
+}
+
 export function createApp() {
   const env = getEnv();
   const app = express();
@@ -27,7 +37,7 @@ export function createApp() {
 
   const corsOptions = {
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+      if (isOriginAllowed(origin, allowedOrigins, env.nodeEnv)) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked for origin: ${origin}`));

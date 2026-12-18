@@ -38,6 +38,12 @@ function formatUserSummary(user) {
 }
 
 async function createAndNotifyLoginRequest({ user, requestType, requestedRole, reason = '', req }) {
+  // Supersede any stale pending requests for the same user so Admin only sees one active request
+  await LoginRequest.updateMany(
+    { userId: user._id, status: 'PENDING' },
+    { $set: { status: 'EXPIRED' } }
+  );
+
   const pollToken = crypto.randomBytes(24).toString('hex');
   const ttlMs = requestType === 'NEW_ACCOUNT' ? 24 * 60 * 60 * 1000 : 15 * 60 * 1000;
   const expiresAt = new Date(Date.now() + ttlMs);

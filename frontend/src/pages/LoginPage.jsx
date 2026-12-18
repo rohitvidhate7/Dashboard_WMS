@@ -30,14 +30,30 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   // Pending approval state when non-admin tries to log in or requests access
-  const [pendingInfo, setPendingInfo] = useState(null);
+  const [pendingInfo, setPendingInfo] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('aquamonitor_pending_login');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [approvalResult, setApprovalResult] = useState(null); // { status, message }
+
+  useEffect(() => {
+    if (pendingInfo) {
+      sessionStorage.setItem('aquamonitor_pending_login', JSON.stringify(pendingInfo));
+    } else {
+      sessionStorage.removeItem('aquamonitor_pending_login');
+    }
+  }, [pendingInfo]);
 
   useEffect(() => {
     if (!pendingInfo?.requestId || !pendingInfo?.pollToken) return;
 
     let stopped = false;
     async function checkStatus() {
+      if (stopped) return;
       try {
         const { data } = await api.get(
           `/auth/login-status/${pendingInfo.requestId}?pollToken=${encodeURIComponent(pendingInfo.pollToken)}`
@@ -45,29 +61,43 @@ export function LoginPage() {
         if (stopped) return;
 
         if (data.status === 'APPROVED' && data.token) {
+          stopped = true;
+          sessionStorage.removeItem('aquamonitor_pending_login');
           completeApprovedLogin(data.token, data.user);
+          setPendingInfo(null);
           setApprovalResult({ status: 'APPROVED', message: 'Approved by Admin! Entering dashboard...' });
-          setTimeout(() => navigate('/', { replace: true }), 600);
+          navigate('/', { replace: true });
         } else if (data.status === 'REJECTED') {
+          stopped = true;
+          sessionStorage.removeItem('aquamonitor_pending_login');
           setPendingInfo(null);
           setApprovalResult({
             status: 'REJECTED',
             message: data.rejectionReason || 'Access request was rejected by the Administrator.'
           });
         } else if (data.status === 'EXPIRED') {
+          stopped = true;
+          sessionStorage.removeItem('aquamonitor_pending_login');
           setPendingInfo(null);
           setApprovalResult({
             status: 'EXPIRED',
-            message: data.message || 'Approval request expired. Please try again.'
+            message: data.message || 'Approval request expired or was superseded. Please sign in again.'
           });
         }
       } catch (err) {
         if (!stopped) {
-          setError(getApiErrorMessage(err));
+          const msg = getApiErrorMessage(err);
+          setError(msg);
+          if (err?.response?.status === 404 || err?.response?.status === 409) {
+            stopped = true;
+            sessionStorage.removeItem('aquamonitor_pending_login');
+            setPendingInfo(null);
+          }
         }
       }
     }
 
+    checkStatus();
     const timer = setInterval(checkStatus, 2500);
     return () => {
       stopped = true;
@@ -131,6 +161,12 @@ export function LoginPage() {
         {/* Waiting for Admin Approval State */}
         {pendingInfo ? (
           <div className="space-y-4">
+            {error && (
+              <div className="p-3 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/40 flex items-center gap-2 text-xs text-[#FCA5A5]">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{error}</span>
+              </div>
+            )}
             <div className="p-4 rounded-xl bg-[#0B1220] border border-[#F59E0B]/40 space-y-2">
               <div className="flex items-center gap-2 text-[#FCD34D] text-sm font-semibold">
                 <Clock className="w-5 h-5 animate-spin" />
