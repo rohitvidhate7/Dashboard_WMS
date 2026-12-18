@@ -27,5 +27,8 @@ api.interceptors.response.use(
 );
 
 export function getApiErrorMessage(err, fallback = 'Request failed.') {
+  if (err?.code === 'ERR_NETWORK' && !err?.response) {
+    return `Cannot reach AquaMonitor backend at ${API_BASE_URL}. Make sure the backend server is running (or set VITE_API_BASE_URL in Vercel).`;
+  }
   return err?.response?.data?.message || err?.message || fallback;
 }
