@@ -1,10 +1,11 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const rawBase = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
+const API_BASE_URL = rawBase === '/api' || rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`;
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000
+  timeout: 45000
 });
 
 api.interceptors.request.use((config) => {

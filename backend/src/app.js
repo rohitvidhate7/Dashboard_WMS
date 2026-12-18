@@ -14,7 +14,7 @@ import managementRoutes from './routes/managementRoutes.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
 export function getAllowedOrigins(clientOriginStr) {
-  return (clientOriginStr || 'http://localhost:5173')
+  return (clientOriginStr || 'http://localhost:5173,https://aquamonitorwms.vercel.app')
     .split(',')
     .map((s) => s.trim().replace(/\/+$/, ''))
     .filter(Boolean);
