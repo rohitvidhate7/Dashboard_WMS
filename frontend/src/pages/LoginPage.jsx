@@ -146,9 +146,10 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1220] relative overflow-hidden flex items-center justify-center p-4">
-      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#06B6D4]/15 blur-[130px] pointer-events-none" />
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/20 blur-[140px] pointer-events-none" />
+    <div className="min-h-screen bg-transparent relative overflow-hidden flex items-center justify-center p-4">
+      <div className="fixed inset-0 bg-hydro-grid opacity-80 pointer-events-none" />
+      <div className="bg-aurora-pulse absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#06B6D4]/18 blur-[130px] pointer-events-none" />
+      <div className="bg-aurora-pulse absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#2563EB]/20 blur-[140px] pointer-events-none" />
       <div className="w-full max-w-md glass-card rounded-2xl p-5 sm:p-8 shadow-2xl relative z-10">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#06B6D4] to-[#2563EB] flex items-center justify-center text-white shadow-[0_0_18px_rgba(6,182,212,0.4)]">

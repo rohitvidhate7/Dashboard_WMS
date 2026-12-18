@@ -14,11 +14,12 @@ export function DashboardLayout() {
   const hardwareOnline = latestData?.connectivity?.online === true;
 
   return (
-    <div className="min-h-screen flex bg-[#0B1220] text-[#E2E8F0] relative overflow-x-hidden">
-      {/* Subtle ambient background glow for glassmorphic depth */}
+    <div className="min-h-screen flex bg-transparent text-[#E2E8F0] relative overflow-x-hidden">
+      {/* Subtle hydro-grid & drifting caustic aurora overlay over the custom background photo */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-32 left-64 w-96 h-96 rounded-full bg-[#06B6D4]/8 blur-[120px]" />
-        <div className="absolute bottom-0 right-12 w-[28rem] h-[28rem] rounded-full bg-[#2563EB]/10 blur-[140px]" />
+        <div className="absolute inset-0 bg-hydro-grid opacity-80" />
+        <div className="bg-aurora-pulse absolute -top-28 left-56 w-[30rem] h-[30rem] rounded-full bg-[#06B6D4]/12 blur-[130px]" />
+        <div className="bg-aurora-pulse absolute -bottom-20 right-10 w-[32rem] h-[32rem] rounded-full bg-[#2563EB]/14 blur-[150px]" />
       </div>
 
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
