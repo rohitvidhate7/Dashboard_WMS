@@ -11,7 +11,7 @@ services:
         value: production
       - key: CLIENT_ORIGIN
         value: https://aquamonitorwms.vercel.app
-      - key: mongodb+srv://rohitvidhate3_db_user:HRdUQYIO3Dz7HJeQ@clustersmartw.tklfwxi.mongodb.net/aquamonitor?retryWrites=true&w=majority
+      - key: 
         sync: false
       - key: JWT_SECRET
         generateValue: true
