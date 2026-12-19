@@ -3,3 +3,4 @@ node_modules/
 dist/
 *.log
 .render.yaml
+render.yaml
